@@ -1,0 +1,15 @@
+export {
+  QuizBlock,
+  AssignmentBlock,
+  FlashcardsBlock,
+  MiniProjectBlock,
+  CapstoneProjectBlock,
+  AiTutorBlock,
+  CheatSheetBlock,
+  InterviewQuestionsBlock,
+  DownloadResourcesBlock,
+  ExternalLinksBlock,
+  LearningObjectivesBlock,
+  PrerequisitesBlock,
+  SummaryBlock,
+} from './InteractiveBlocks.js';

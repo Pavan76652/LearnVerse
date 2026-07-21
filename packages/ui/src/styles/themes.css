@@ -1,0 +1,214 @@
+/**
+ * LearnVerse theme packs.
+ *
+ * Light and Dark bases live in tokens.css. Each theme here only overrides
+ * the tokens that differ from its base — dark-derived themes (cyber, ocean,
+ * midnight) also carry the `.dark` class (set by applyTheme) so they inherit
+ * the full dark token set. Gradients, rings, glows and selection colors are
+ * derived from brand tokens, so they follow each theme automatically.
+ */
+
+/* -------------------------------------------------------------------------
+ * Cyber — neon magenta + cyan on near-black (dark base)
+ * ---------------------------------------------------------------------- */
+[data-theme='cyber'] {
+  --lv-primary: #e879f9;
+  --lv-primary-hover: #f0abfc;
+  --lv-primary-active: #d946ef;
+  --lv-primary-subtle: #4a044e;
+  --lv-primary-foreground: #2e0230;
+
+  --lv-secondary: #22d3ee;
+  --lv-secondary-hover: #67e8f9;
+  --lv-secondary-subtle: #164e63;
+  --lv-secondary-foreground: #083344;
+
+  --lv-accent: #a3e635;
+  --lv-accent-hover: #bef264;
+  --lv-accent-subtle: #1a2e05;
+  --lv-accent-foreground: #1a2e05;
+
+  --lv-bg: #0a0118;
+  --lv-bg-subtle: #170b2c;
+  --lv-bg-sunken: #050010;
+  --lv-surface: #170b2c;
+  --lv-surface-elevated: #241640;
+  --lv-surface-overlay: rgba(10, 1, 24, 0.88);
+  --lv-surface-glass: rgba(23, 11, 44, 0.6);
+
+  --lv-glass-bg: rgba(23, 11, 44, 0.6);
+  --lv-glass-border: rgba(232, 121, 249, 0.18);
+  --lv-glass-highlight: rgba(232, 121, 249, 0.12);
+
+  --lv-border: #2c1a4d;
+  --lv-border-strong: #432a70;
+
+  --lv-code-bg: #0f0523;
+  --lv-scrollbar-thumb: #2c1a4d;
+  --lv-scrollbar-thumb-hover: #432a70;
+}
+
+/* -------------------------------------------------------------------------
+ * Glass — frosted translucent surfaces over a soft gradient (light base)
+ * ---------------------------------------------------------------------- */
+[data-theme='glass'] {
+  --lv-primary: #4f46e5;
+  --lv-primary-hover: #4338ca;
+  --lv-primary-active: #3730a3;
+  --lv-primary-subtle: #e0e7ff;
+
+  --lv-secondary: #0ea5e9;
+  --lv-secondary-hover: #0284c7;
+  --lv-secondary-subtle: #e0f2fe;
+
+  --lv-bg: #eef2ff;
+  --lv-bg-subtle: #e0e7ff;
+  --lv-bg-sunken: #dbe2fc;
+  --lv-surface: rgba(255, 255, 255, 0.66);
+  --lv-surface-elevated: rgba(255, 255, 255, 0.82);
+  --lv-surface-overlay: rgba(255, 255, 255, 0.7);
+  --lv-surface-glass: rgba(255, 255, 255, 0.5);
+
+  --lv-glass-bg: rgba(255, 255, 255, 0.5);
+  --lv-glass-border: rgba(79, 70, 229, 0.14);
+  --lv-glass-highlight: rgba(255, 255, 255, 0.95);
+  --lv-glass-blur: 28px;
+
+  --lv-border: rgba(79, 70, 229, 0.14);
+  --lv-border-strong: rgba(79, 70, 229, 0.28);
+
+  --lv-code-bg: rgba(224, 231, 255, 0.7);
+}
+
+/* Ambient gradient behind everything in Glass so translucency reads. */
+[data-theme='glass'] body {
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, color-mix(in srgb, var(--lv-primary) 14%, transparent), transparent 60%),
+    radial-gradient(50rem 36rem at 110% 20%, color-mix(in srgb, var(--lv-secondary) 12%, transparent), transparent 60%),
+    radial-gradient(44rem 40rem at 50% 120%, color-mix(in srgb, var(--lv-accent) 10%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* -------------------------------------------------------------------------
+ * Ocean — deep-sea blues with teal highlights (dark base)
+ * ---------------------------------------------------------------------- */
+[data-theme='ocean'] {
+  --lv-primary: #2dd4bf;
+  --lv-primary-hover: #5eead4;
+  --lv-primary-active: #14b8a6;
+  --lv-primary-subtle: #134e4a;
+  --lv-primary-foreground: #042f2e;
+
+  --lv-secondary: #38bdf8;
+  --lv-secondary-hover: #7dd3fc;
+  --lv-secondary-subtle: #0c4a6e;
+  --lv-secondary-foreground: #082f49;
+
+  --lv-accent: #818cf8;
+  --lv-accent-hover: #a5b4fc;
+  --lv-accent-subtle: #312e81;
+  --lv-accent-foreground: #1e1b4b;
+
+  --lv-bg: #04222e;
+  --lv-bg-subtle: #0a3444;
+  --lv-bg-sunken: #021820;
+  --lv-surface: #0a3444;
+  --lv-surface-elevated: #114a5e;
+  --lv-surface-overlay: rgba(4, 34, 46, 0.88);
+  --lv-surface-glass: rgba(10, 52, 68, 0.6);
+
+  --lv-glass-bg: rgba(10, 52, 68, 0.6);
+  --lv-glass-border: rgba(45, 212, 191, 0.16);
+  --lv-glass-highlight: rgba(125, 211, 252, 0.1);
+
+  --lv-border: #14495c;
+  --lv-border-strong: #1d6076;
+
+  --lv-code-bg: #032028;
+  --lv-scrollbar-thumb: #14495c;
+  --lv-scrollbar-thumb-hover: #1d6076;
+}
+
+/* -------------------------------------------------------------------------
+ * Midnight — near-black indigo for late-night focus (dark base)
+ * ---------------------------------------------------------------------- */
+[data-theme='midnight'] {
+  --lv-primary: #818cf8;
+  --lv-primary-hover: #a5b4fc;
+  --lv-primary-active: #6366f1;
+  --lv-primary-subtle: #1e1b4b;
+
+  --lv-secondary: #c084fc;
+  --lv-secondary-hover: #d8b4fe;
+  --lv-secondary-subtle: #3b0764;
+
+  --lv-bg: #070812;
+  --lv-bg-subtle: #10122b;
+  --lv-bg-sunken: #04050c;
+  --lv-surface: #10122b;
+  --lv-surface-elevated: #191c3f;
+  --lv-surface-overlay: rgba(7, 8, 18, 0.9);
+  --lv-surface-glass: rgba(16, 18, 43, 0.6);
+
+  --lv-glass-bg: rgba(16, 18, 43, 0.6);
+  --lv-glass-border: rgba(129, 140, 248, 0.16);
+  --lv-glass-highlight: rgba(129, 140, 248, 0.1);
+
+  --lv-border: #1e2145;
+  --lv-border-strong: #2d3163;
+
+  --lv-code-bg: #0a0b1a;
+  --lv-scrollbar-thumb: #1e2145;
+  --lv-scrollbar-thumb-hover: #2d3163;
+}
+
+/* -------------------------------------------------------------------------
+ * Smooth theme switching — applyTheme() adds .lv-theme-switching for the
+ * duration of the change so colors cross-fade instead of snapping.
+ * ---------------------------------------------------------------------- */
+.lv-theme-switching body,
+.lv-theme-switching main,
+.lv-theme-switching header,
+.lv-theme-switching nav,
+.lv-theme-switching aside,
+.lv-theme-switching section,
+.lv-theme-switching article {
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease,
+    fill 350ms ease,
+    stroke 350ms ease,
+    box-shadow 350ms ease !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Animated gradients — pan a brand gradient built from theme tokens.
+ * ---------------------------------------------------------------------- */
+@keyframes lv-gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.lv-gradient-animated {
+  background-image: var(--lv-gradient-animated);
+  background-size: 300% 300%;
+  animation: lv-gradient-pan 14s ease-in-out infinite;
+}
+
+.lv-gradient-text-animated {
+  background-image: var(--lv-gradient-animated);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lv-gradient-pan 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-gradient-animated,
+  .lv-gradient-text-animated {
+    animation: none;
+  }
+}

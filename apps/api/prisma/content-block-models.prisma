@@ -1,0 +1,493 @@
+// ─── Content Engine Block Models (auto-generated) ───────────────────────────
+
+enum ContentBlockStatus {
+  draft
+  published
+}
+
+model ReusableContentBlock {
+  id          String           @id @default(uuid()) @db.Uuid
+  type        ContentBlockType
+  name        String           @db.VarChar(255)
+  description String?
+  tags        String[]         @default([])
+  payloadJson Json             @map("payload_json")
+  usageCount  Int              @default(0) @map("usage_count")
+  createdById String           @map("created_by_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  createdBy User @relation("ReusableBlockCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  instances LessonContentBlock[] @relation("LibrarySource")
+
+  @@index([type])
+  @@index([createdById])
+  @@map("reusable_content_blocks")
+}
+
+model ContentBlockVersion {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @map("content_block_id") @db.Uuid
+  version        Int
+  label          String?  @db.VarChar(255)
+  snapshotJson   Json     @map("snapshot_json")
+  createdById    String   @map("created_by_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+  createdBy    User               @relation("BlockVersionCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([contentBlockId, version])
+  @@index([contentBlockId, createdAt])
+  @@map("content_block_versions")
+}
+
+// LessonContentBlock additional relations:
+//   headingBlock HeadingBlock?
+  paragraphBlock ParagraphBlock?
+  calloutBlock CalloutBlock?
+  tipBlock TipBlock?
+  warningBlock WarningBlock?
+  formulaBlock FormulaBlock?
+  codeBlockContent CodeBlockContent?
+  codePlaygroundBlock CodePlaygroundBlock?
+  imageBlock ImageBlock?
+  videoBlock VideoBlock?
+  audioBlock AudioBlock?
+  animationBlock AnimationBlock?
+  flowchartBlock FlowchartBlock?
+  mindMapBlock MindMapBlock?
+  timelineBlock TimelineBlock?
+  interactiveDiagramBlock InteractiveDiagramBlock?
+  tableBlock TableBlock?
+  quizBlock QuizBlock?
+  assignmentBlock AssignmentBlock?
+  flashcardsBlock FlashcardsBlock?
+  cheatSheetBlock CheatSheetBlock?
+  interviewQuestionsBlock InterviewQuestionsBlock?
+  miniProjectBlock MiniProjectBlock?
+  capstoneProjectBlock CapstoneProjectBlock?
+  aiTutorBlockContent AiTutorBlock?
+  downloadResourcesBlock DownloadResourcesBlock?
+  externalLinksBlock ExternalLinksBlock?
+  learningObjectivesBlock LearningObjectivesBlock?
+  prerequisitesBlock PrerequisitesBlock?
+  summaryBlock SummaryBlock?
+
+model HeadingBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  level Int @default(2)
+  text String
+  anchor String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("heading_blocks")
+}
+
+model ParagraphBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("paragraph_blocks")
+}
+
+model CalloutBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  variant String @default("info") @db.VarChar(32)
+  title String?
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("callout_blocks")
+}
+
+model TipBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("tip_blocks")
+}
+
+model WarningBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("warning_blocks")
+}
+
+model FormulaBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  latex String @db.Text
+  displayMode Boolean @default(true) @map("display_mode")
+  caption String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("formula_blocks")
+}
+
+model CodeBlockContent {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  language String @default("javascript") @db.VarChar(64)
+  code String @db.Text
+  filename String?
+  showLineNumbers Boolean @default(true) @map("show_line_numbers")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("code_block_contents")
+}
+
+model CodePlaygroundBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  language String @default("javascript") @db.VarChar(32)
+  starterCode String @map("starter_code") @db.Text
+  solutionCode String? @map("solution_code") @db.Text
+  instructions String? @db.Text
+  readOnly Boolean @default(false) @map("read_only")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("code_playground_blocks")
+}
+
+model ImageBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  url String
+  alt String
+  caption String?
+  width Int?
+  height Int?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("image_blocks")
+}
+
+model VideoBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  url String
+  title String?
+  posterUrl String? @map("poster_url")
+  captionsUrl String? @map("captions_url")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("video_blocks")
+}
+
+model AudioBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  url String
+  title String?
+  transcript String? @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("audio_blocks")
+}
+
+model AnimationBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  markdown String? @db.Text
+  assetUrl String? @map("asset_url")
+  autoplay Boolean @default(false)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("animation_blocks")
+}
+
+model FlowchartBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  mermaid String @db.Text
+  title String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("flowchart_blocks")
+}
+
+model MindMapBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  mermaid String @db.Text
+  title String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("mind_map_blocks")
+}
+
+model TimelineBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  eventsJson Json @map("events_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("timeline_blocks")
+}
+
+model InteractiveDiagramBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  kind String? @db.VarChar(64)
+  dataJson Json? @map("data_json")
+  title String?
+  description String? @db.Text
+  mermaid String? @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("interactive_diagram_blocks")
+}
+
+model TableBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  columnsJson Json @map("columns_json")
+  rowsJson Json @map("rows_json")
+  caption String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("table_blocks")
+}
+
+model QuizBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String
+  passingScore Int @default(70) @map("passing_score")
+  questionsJson Json @map("questions_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_blocks")
+}
+
+model AssignmentBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String
+  instructions String @db.Text
+  maxScore Int @default(100) @map("max_score")
+  dueInDays Int? @map("due_in_days")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("assignment_blocks")
+}
+
+model FlashcardsBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String
+  cardsJson Json @map("cards_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("flashcards_blocks")
+}
+
+model CheatSheetBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("cheat_sheet_blocks")
+}
+
+model InterviewQuestionsBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  questionsJson Json @map("questions_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("interview_questions_blocks")
+}
+
+model MiniProjectBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String
+  brief String @db.Text
+  rubric String? @db.Text
+  maxScore Int @default(100) @map("max_score")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("mini_project_blocks")
+}
+
+model CapstoneProjectBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String
+  brief String @db.Text
+  rubric String? @db.Text
+  maxScore Int @default(100) @map("max_score")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("capstone_project_blocks")
+}
+
+model AiTutorBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  prompt String? @db.Text
+  context String? @db.Text
+  suggestedPromptsJson Json? @map("suggested_prompts_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("ai_tutor_blocks")
+}
+
+model DownloadResourcesBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  resourcesJson Json @map("resources_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("download_resources_blocks")
+}
+
+model ExternalLinksBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  linksJson Json @map("links_json")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("external_links_blocks")
+}
+
+model LearningObjectivesBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  objectives String[] @default([])
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("learning_objectives_blocks")
+}
+
+model PrerequisitesBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  items String[] @default([])
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("prerequisites_blocks")
+}
+
+model SummaryBlock {
+  id             String   @id @default(uuid()) @db.Uuid
+  contentBlockId String   @unique @map("content_block_id") @db.Uuid
+  title String?
+  markdown String @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  contentBlock LessonContentBlock @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@map("summary_blocks")
+}

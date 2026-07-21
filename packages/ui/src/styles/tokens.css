@@ -1,0 +1,614 @@
+/**
+ * Learnverse Design System — Design Tokens
+ * Apple HIG + Material Design 3 inspired semantic tokens
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand */
+  --lv-primary: #2563eb;
+  --lv-primary-hover: #1d4ed8;
+  --lv-primary-active: #1e40af;
+  --lv-primary-subtle: #eff6ff;
+  --lv-primary-foreground: #ffffff;
+
+  --lv-secondary: #7c3aed;
+  --lv-secondary-hover: #6d28d9;
+  --lv-secondary-subtle: #f5f3ff;
+  --lv-secondary-foreground: #ffffff;
+
+  --lv-accent: #06b6d4;
+  --lv-accent-hover: #0891b2;
+  --lv-accent-subtle: #ecfeff;
+  --lv-accent-foreground: #ffffff;
+
+  --lv-success: #10b981;
+  --lv-success-subtle: #ecfdf5;
+  --lv-success-foreground: #ffffff;
+
+  --lv-warning: #f59e0b;
+  --lv-warning-subtle: #fffbeb;
+  --lv-warning-foreground: #ffffff;
+
+  --lv-error: #ef4444;
+  --lv-error-subtle: #fef2f2;
+  --lv-error-foreground: #ffffff;
+
+  --lv-info: #0ea5e9;
+  --lv-info-subtle: #f0f9ff;
+  --lv-info-foreground: #ffffff;
+
+  /* Surfaces — layered background system */
+  --lv-bg: #f8fafc;
+  --lv-bg-subtle: #f1f5f9;
+  --lv-bg-sunken: #e9eef5;
+  --lv-surface: #ffffff;
+  --lv-surface-elevated: #ffffff;
+  --lv-surface-overlay: rgba(255, 255, 255, 0.72);
+  --lv-surface-glass: rgba(255, 255, 255, 0.65);
+
+  /* Glass effect */
+  --lv-glass-bg: rgba(255, 255, 255, 0.62);
+  --lv-glass-border: rgba(15, 23, 42, 0.08);
+  --lv-glass-highlight: rgba(255, 255, 255, 0.85);
+  --lv-glass-blur: 20px;
+  --lv-glass-shadow: 0 8px 32px rgb(15 23 42 / 0.08);
+
+  /* Brand gradients — derived from brand tokens so every theme inherits
+     matching gradients automatically (no duplicated colors). */
+  --lv-gradient-brand: linear-gradient(135deg, var(--lv-primary) 0%, var(--lv-secondary) 100%);
+  --lv-gradient-accent: linear-gradient(135deg, var(--lv-accent) 0%, var(--lv-primary) 100%);
+  --lv-gradient-success: linear-gradient(135deg, var(--lv-success) 0%, var(--lv-accent) 100%);
+  --lv-gradient-hero: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lv-primary) 12%, transparent) 0%,
+    color-mix(in srgb, var(--lv-secondary) 9%, transparent) 50%,
+    color-mix(in srgb, var(--lv-accent) 10%, transparent) 100%
+  );
+  --lv-gradient-animated: linear-gradient(
+    120deg,
+    var(--lv-primary),
+    var(--lv-secondary),
+    var(--lv-accent),
+    var(--lv-primary)
+  );
+
+  /* Text */
+  --lv-fg: #0f172a;
+  --lv-fg-secondary: #334155;
+  --lv-fg-muted: #64748b;
+  --lv-fg-disabled: #94a3b8;
+  --lv-fg-inverse: #f8fafc;
+
+  /* Borders */
+  --lv-border: #e2e8f0;
+  --lv-border-strong: #cbd5e1;
+  --lv-border-focus: var(--lv-primary);
+
+  /* Shadows */
+  --lv-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --lv-shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --lv-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.06);
+  --lv-shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.08), 0 8px 10px -6px rgb(15 23 42 / 0.06);
+  --lv-shadow-glow-primary: 0 0 24px color-mix(in srgb, var(--lv-primary) 25%, transparent);
+  --lv-shadow-glow-secondary: 0 0 24px color-mix(in srgb, var(--lv-secondary) 25%, transparent);
+  --lv-shadow-glow-accent: 0 0 24px color-mix(in srgb, var(--lv-accent) 25%, transparent);
+
+  /* Focus ring */
+  --lv-ring: 0 0 0 3px color-mix(in srgb, var(--lv-primary) 35%, transparent);
+
+  /* Code */
+  --lv-code-bg: #f1f5f9;
+  --lv-code-fg: #0f172a;
+
+  /* Scrollbar */
+  --lv-scrollbar-thumb: #cbd5e1;
+  --lv-scrollbar-thumb-hover: #94a3b8;
+
+  /* Selection */
+  --lv-selection-bg: color-mix(in srgb, var(--lv-primary) 18%, transparent);
+}
+
+/*
+ * Dark base — matched by the `.dark` class so dark-derived themes
+ * (cyber, ocean, midnight) inherit every dark token and only override
+ * their own palette in themes.css.
+ */
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --lv-primary: #3b82f6;
+  --lv-primary-hover: #60a5fa;
+  --lv-primary-active: #2563eb;
+  --lv-primary-subtle: #172554;
+  --lv-primary-foreground: #ffffff;
+
+  --lv-secondary: #8b5cf6;
+  --lv-secondary-hover: #a78bfa;
+  --lv-secondary-subtle: #2e1065;
+  --lv-secondary-foreground: #ffffff;
+
+  --lv-accent: #22d3ee;
+  --lv-accent-hover: #67e8f9;
+  --lv-accent-subtle: #164e63;
+  --lv-accent-foreground: #083344;
+
+  --lv-success: #34d399;
+  --lv-success-subtle: #064e3b;
+  --lv-success-foreground: #022c22;
+
+  --lv-warning: #fbbf24;
+  --lv-warning-subtle: #78350f;
+  --lv-warning-foreground: #451a03;
+
+  --lv-error: #f87171;
+  --lv-error-subtle: #7f1d1d;
+  --lv-error-foreground: #450a0a;
+
+  --lv-info: #38bdf8;
+  --lv-info-subtle: #0c4a6e;
+  --lv-info-foreground: #082f49;
+
+  --lv-bg: #0f172a;
+  --lv-bg-subtle: #1e293b;
+  --lv-bg-sunken: #0b1120;
+  --lv-surface: #1e293b;
+  --lv-surface-elevated: #334155;
+  --lv-surface-overlay: rgba(15, 23, 42, 0.85);
+  --lv-surface-glass: rgba(30, 41, 59, 0.55);
+
+  --lv-glass-bg: rgba(30, 41, 59, 0.55);
+  --lv-glass-border: rgba(148, 163, 184, 0.14);
+  --lv-glass-highlight: rgba(148, 163, 184, 0.1);
+  --lv-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+
+  /* Gradients inherit from the base — they reference brand tokens. */
+  --lv-gradient-hero: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lv-primary) 16%, transparent) 0%,
+    color-mix(in srgb, var(--lv-secondary) 12%, transparent) 50%,
+    color-mix(in srgb, var(--lv-accent) 10%, transparent) 100%
+  );
+
+  --lv-fg: #f1f5f9;
+  --lv-fg-secondary: #cbd5e1;
+  --lv-fg-muted: #94a3b8;
+  --lv-fg-disabled: #64748b;
+  --lv-fg-inverse: #0f172a;
+
+  --lv-border: #334155;
+  --lv-border-strong: #475569;
+
+  --lv-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --lv-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+  --lv-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.35), 0 4px 6px -4px rgb(0 0 0 / 0.25);
+  --lv-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  --lv-shadow-glow-primary: 0 0 28px color-mix(in srgb, var(--lv-primary) 35%, transparent);
+  --lv-shadow-glow-secondary: 0 0 28px color-mix(in srgb, var(--lv-secondary) 35%, transparent);
+  --lv-shadow-glow-accent: 0 0 28px color-mix(in srgb, var(--lv-accent) 30%, transparent);
+
+  --lv-ring: 0 0 0 3px color-mix(in srgb, var(--lv-primary) 45%, transparent);
+
+  --lv-code-bg: #0f172a;
+  --lv-code-fg: #e2e8f0;
+
+  --lv-scrollbar-thumb: #334155;
+  --lv-scrollbar-thumb-hover: #475569;
+
+  --lv-selection-bg: color-mix(in srgb, var(--lv-primary) 35%, transparent);
+}
+
+/* Typography scale */
+:root {
+  --lv-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --lv-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --lv-text-display-lg: 3rem;
+  --lv-text-display-md: 2.25rem;
+  --lv-text-h1: 1.875rem;
+  --lv-text-h2: 1.5rem;
+  --lv-text-h3: 1.25rem;
+  --lv-text-h4: 1.125rem;
+  --lv-text-body-lg: 1.125rem;
+  --lv-text-body: 1rem;
+  --lv-text-body-sm: 0.875rem;
+  --lv-text-caption: 0.75rem;
+  --lv-text-label: 0.875rem;
+
+  /* Spacing (4px base) */
+  --lv-space-0: 0;
+  --lv-space-1: 0.25rem;
+  --lv-space-2: 0.5rem;
+  --lv-space-3: 0.75rem;
+  --lv-space-4: 1rem;
+  --lv-space-5: 1.25rem;
+  --lv-space-6: 1.5rem;
+  --lv-space-8: 2rem;
+  --lv-space-10: 2.5rem;
+  --lv-space-12: 3rem;
+  --lv-space-16: 4rem;
+  --lv-space-20: 5rem;
+  --lv-space-24: 6rem;
+
+  /* Section rhythm */
+  --lv-section-gap: clamp(2.5rem, 5vw, 4rem);
+  --lv-section-padding: clamp(1rem, 3vw, 2.5rem);
+
+  /* Radius */
+  --lv-radius-sm: 0.375rem;
+  --lv-radius-md: 0.5rem;
+  --lv-radius-lg: 0.75rem;
+  --lv-radius-xl: 1rem;
+  --lv-radius-2xl: 1.25rem;
+  --lv-radius-full: 9999px;
+
+  /* Motion */
+  --lv-duration-instant: 100ms;
+  --lv-duration-fast: 150ms;
+  --lv-duration-normal: 250ms;
+  --lv-duration-slow: 350ms;
+  --lv-duration-slower: 500ms;
+  --lv-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --lv-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lv-ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --lv-ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lv-duration-instant: 0ms;
+    --lv-duration-fast: 0ms;
+    --lv-duration-normal: 0ms;
+    --lv-duration-slow: 0ms;
+    --lv-duration-slower: 0ms;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Global polish — scrollbar, selection, smooth theming
+ * ------------------------------------------------------------------------- */
+
+::selection {
+  background: var(--lv-selection-bg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lv-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--lv-scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: var(--lv-radius-full);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--lv-scrollbar-thumb-hover);
+}
+
+/* ---------------------------------------------------------------------------
+ * Reading typography — .prose-lv
+ *
+ * The single long-form text system used by every markdown/article surface.
+ * All element selectors are wrapped in :where() (zero specificity) so any
+ * Tailwind utility can still override locally.
+ * ------------------------------------------------------------------------- */
+
+.prose-lv {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--lv-fg-secondary);
+  overflow-wrap: break-word;
+}
+
+/* Paragraphs — comfortable rhythm, no orphan-prone rag */
+.prose-lv :where(p) {
+  margin: 0 0 1.25em;
+  text-wrap: pretty;
+}
+.prose-lv :where(p:last-child) {
+  margin-bottom: 0;
+}
+
+/* Heading hierarchy — clear size steps, generous space above, tight below */
+.prose-lv :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--lv-fg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+.prose-lv :where(h1) {
+  font-size: var(--lv-text-h1);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.7em;
+}
+.prose-lv :where(h2) {
+  font-size: var(--lv-text-h2);
+  line-height: 1.3;
+  margin: 1.8em 0 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--lv-border);
+}
+.prose-lv :where(h3) {
+  font-size: var(--lv-text-h3);
+  line-height: 1.35;
+  margin: 1.6em 0 0.5em;
+}
+.prose-lv :where(h4, h5, h6) {
+  font-size: var(--lv-text-h4);
+  line-height: 1.4;
+  margin: 1.5em 0 0.5em;
+}
+.prose-lv :where(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+.prose-lv :where(strong, b) {
+  color: var(--lv-fg);
+  font-weight: 600;
+}
+
+/* Links — always underlined in running text (WCAG 1.4.1), soft by default */
+.prose-lv :where(a) {
+  color: var(--lv-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--lv-primary) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: var(--lv-radius-sm);
+  transition: text-decoration-color var(--lv-duration-fast) var(--lv-ease-default);
+}
+.prose-lv :where(a):hover {
+  text-decoration-color: var(--lv-primary);
+}
+.prose-lv :where(a):focus-visible {
+  outline: none;
+  box-shadow: var(--lv-ring);
+}
+
+/* Lists — clear markers, breathing room, tidy nesting */
+.prose-lv :where(ul, ol) {
+  margin: 0 0 1.25em;
+  padding-left: 1.625em;
+}
+.prose-lv :where(ul) {
+  list-style: disc;
+}
+.prose-lv :where(ol) {
+  list-style: decimal;
+}
+.prose-lv :where(li) {
+  margin: 0.4em 0;
+  padding-left: 0.25em;
+}
+.prose-lv :where(ul > li)::marker {
+  color: var(--lv-primary);
+}
+.prose-lv :where(ol > li)::marker {
+  color: var(--lv-fg-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.prose-lv :where(ul ul, ul ol, ol ul, ol ol) {
+  margin: 0.5em 0;
+}
+.prose-lv :where(li > p) {
+  margin: 0.5em 0;
+}
+
+/* Blockquotes — quiet panel instead of italic strain */
+.prose-lv :where(blockquote) {
+  margin: 1.5em 0;
+  padding: 0.875em 1.25em;
+  border-left: 3px solid var(--lv-primary);
+  border-radius: 0 var(--lv-radius-md) var(--lv-radius-md) 0;
+  background: var(--lv-bg-subtle);
+  font-style: normal;
+}
+.prose-lv :where(blockquote p) {
+  margin: 0.35em 0;
+}
+
+/* Inline code & keyboard keys — mono, subtly framed, never inside blocks */
+.prose-lv :where(code):not(:where(pre code)) {
+  font-family: var(--lv-font-mono);
+  font-size: 0.875em;
+  color: var(--lv-code-fg);
+  background: var(--lv-code-bg);
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius-sm);
+  padding: 0.125em 0.375em;
+}
+.prose-lv :where(kbd) {
+  font-family: var(--lv-font-mono);
+  font-size: 0.8125em;
+  color: var(--lv-fg);
+  background: var(--lv-bg-subtle);
+  border: 1px solid var(--lv-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--lv-radius-sm);
+  padding: 0.125em 0.4em;
+}
+
+/* Tables — scannable rows, aligned numbers, no wall-of-borders */
+.prose-lv :where(table) {
+  width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+  line-height: 1.55;
+}
+.prose-lv :where(caption) {
+  caption-side: bottom;
+  padding-top: 0.75em;
+  font-size: var(--lv-text-caption);
+  color: var(--lv-fg-muted);
+  text-align: left;
+}
+.prose-lv :where(th) {
+  background: var(--lv-bg-subtle);
+  color: var(--lv-fg);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--lv-border-strong);
+}
+.prose-lv :where(td) {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--lv-border);
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.prose-lv :where(tbody tr:nth-child(even) > td) {
+  background: color-mix(in srgb, var(--lv-bg-subtle) 55%, transparent);
+}
+.prose-lv :where(tbody tr:last-child > td) {
+  border-bottom: none;
+}
+
+/* Separators, media, captions */
+.prose-lv :where(hr) {
+  margin: 2.5em 0;
+  border: 0;
+  border-top: 1px solid var(--lv-border);
+}
+.prose-lv :where(img, video) {
+  max-width: 100%;
+  border-radius: var(--lv-radius-lg);
+  margin: 1.5em 0;
+}
+.prose-lv :where(figure) {
+  margin: 1.5em 0;
+}
+.prose-lv :where(figure img) {
+  margin: 0;
+}
+.prose-lv :where(figcaption) {
+  margin-top: 0.5em;
+  font-size: var(--lv-text-caption);
+  color: var(--lv-fg-muted);
+}
+
+/* Glass surface: frosted panel that reads on any background */
+.lv-glass {
+  background: var(--lv-glass-bg);
+  border: 1px solid var(--lv-glass-border);
+  box-shadow: var(--lv-glass-shadow), inset 0 1px 0 var(--lv-glass-highlight);
+  backdrop-filter: blur(var(--lv-glass-blur));
+  -webkit-backdrop-filter: blur(var(--lv-glass-blur));
+}
+
+/* Gradient text for hero/display headings */
+.lv-gradient-text {
+  background: var(--lv-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Base utilities for design system */
+.lv-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: var(--lv-ring);
+}
+
+/**
+ * Browser autofill — keep typed/autofilled text readable in light & dark themes.
+ * Targets design-system inputs (and search fields using the same classes).
+ */
+input.lv-focus-ring:-webkit-autofill,
+input.lv-focus-ring:-webkit-autofill:hover,
+input.lv-focus-ring:-webkit-autofill:focus,
+input.lv-focus-ring:-webkit-autofill:active,
+textarea.lv-focus-ring:-webkit-autofill,
+textarea.lv-focus-ring:-webkit-autofill:hover,
+textarea.lv-focus-ring:-webkit-autofill:focus,
+textarea.lv-focus-ring:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--lv-fg) !important;
+  caret-color: var(--lv-fg) !important;
+  box-shadow: 0 0 0 1000px var(--lv-surface) inset !important;
+  transition: background-color 99999s ease-out 0s;
+  font-size: inherit;
+}
+
+input.lv-focus-ring:autofill,
+textarea.lv-focus-ring:autofill {
+  background-color: var(--lv-surface) !important;
+  color: var(--lv-fg) !important;
+  -webkit-text-fill-color: var(--lv-fg);
+  filter: none;
+}
+
+input.lv-focus-ring,
+textarea.lv-focus-ring,
+select.lv-focus-ring {
+  caret-color: var(--lv-fg);
+  color: var(--lv-fg);
+}
+
+input.lv-focus-ring::selection,
+textarea.lv-focus-ring::selection {
+  background-color: color-mix(in srgb, var(--lv-primary) 28%, transparent);
+  color: var(--lv-fg);
+}
+
+.lv-animate-fade-in {
+  animation: lv-fade-in var(--lv-duration-normal) var(--lv-ease-default);
+}
+
+.lv-animate-slide-up {
+  animation: lv-slide-up var(--lv-duration-normal) var(--lv-ease-default);
+}
+
+.lv-animate-scale-in {
+  animation: lv-scale-in var(--lv-duration-fast) var(--lv-ease-spring);
+}
+
+@keyframes lv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lv-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lv-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lv-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.lv-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--lv-bg-subtle) 25%,
+    var(--lv-surface-elevated) 50%,
+    var(--lv-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: lv-shimmer 1.5s ease-in-out infinite;
+}

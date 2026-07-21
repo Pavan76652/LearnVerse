@@ -1,0 +1,24 @@
+{
+  "extends": "@learnverse/config/tsconfig/react.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@learnverse/types": ["../../packages/types/src"],
+      "@learnverse/types/*": ["../../packages/types/src/*"],
+      "@learnverse/utils": ["../../packages/utils/src"],
+      "@learnverse/utils/*": ["../../packages/utils/src/*"],
+      "@learnverse/ui": ["../../packages/ui/src"],
+      "@learnverse/ui/*": ["../../packages/ui/src/*"],
+      "@learnverse/visualization": ["../../packages/visualization/src"],
+      "@learnverse/visualization/*": ["../../packages/visualization/src/*"],
+      "@learnverse/content-engine": ["../../packages/content-engine/src"],
+      "@learnverse/content-engine/*": ["../../packages/content-engine/src/*"],
+      "@learnverse/playground": ["../../packages/playground/src"],
+      "@learnverse/playground/*": ["../../packages/playground/src/*"]
+    },
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
